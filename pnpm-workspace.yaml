@@ -1,0 +1,7 @@
+allowBuilds:
+  # The postinstall only switches vue-demi to Vue 2; its published files already target Vue 3.
+  vue-demi: false
+# vue-tsc --build emits declarations and must name @supabase/postgrest-js types
+# (TS2742); hoisting links the copy supabase-js uses at node_modules/@supabase/.
+publicHoistPattern:
+  - '@supabase/*'
