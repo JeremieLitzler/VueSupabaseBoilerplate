@@ -14,14 +14,21 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # The pnpm version comes from "packageManager" in package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 'lts/*'
-          cache: 'npm'
+          node-version-file: .node-version
+          cache: pnpm
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify package signatures
+        run: pnpm audit signatures
 
       - name: Run build
-        run: npm run build
+        run: pnpm run build
